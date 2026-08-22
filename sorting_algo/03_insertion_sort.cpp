@@ -2,7 +2,7 @@
 #include<vector>
 using namespace std;
 
-vector<int> insertionSort(vector<int> &nums,int n){
+void insertionSort(vector<int> &nums,int n){
     for(int i=1; i<n; i++){
         int key = nums[i];
         int j = i-1;
@@ -12,7 +12,6 @@ vector<int> insertionSort(vector<int> &nums,int n){
         }
         nums[j+1] = key;
     }
-    return nums;
 }
 
 int main(){
@@ -25,9 +24,9 @@ int main(){
     }
     cout << endl;
 
-    vector<int>sortedNums = insertionSort(nums, n);
+    insertionSort(nums, n);
     cout << "after sorting: ";
-    for(int num: sortedNums){
+    for(int num: nums){
         cout << num << " ";
     }
 

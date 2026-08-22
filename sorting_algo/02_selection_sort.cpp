@@ -2,7 +2,7 @@
 #include<vector>
 using namespace std;
 
-vector<int> selectionSort(vector<int> &nums,int n){
+void selectionSort(vector<int> &nums,int n){
 
     for(int i=0; i<n-1; i++){
         int minIndex = i;
@@ -15,7 +15,6 @@ vector<int> selectionSort(vector<int> &nums,int n){
             swap(nums[minIndex], nums[i]);
         }
     }
-    return nums;
 }
 
 int main(){
@@ -28,9 +27,9 @@ int main(){
     }
     cout << endl;
 
-    vector<int>sortedNums = selectionSort(nums, n);
+    selectionSort(nums, n);
     cout << "after sorting: ";
-    for(int num: sortedNums){
+    for(int num: nums){
         cout << num << " ";
     }
 

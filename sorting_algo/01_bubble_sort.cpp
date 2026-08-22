@@ -2,7 +2,7 @@
 #include<vector>
 using namespace std;
 
-vector<int> bubbleSort(vector<int> &nums, int n){
+void bubbleSort(vector<int> &nums, int n){
     for(int i=0; i<n-1; i++){
         bool swapped = false;
         for(int j=0; j<n-i-1; j++){
@@ -13,7 +13,6 @@ vector<int> bubbleSort(vector<int> &nums, int n){
         }
         if(!swapped) break;
     }
-    return nums;
 }
 
 int main(){
@@ -26,9 +25,9 @@ int main(){
     }
     cout << endl;
 
-    vector<int>sortedNums = bubbleSort(nums, n);
+    bubbleSort(nums, n);
     cout << "after sorting: ";
-    for(int num: sortedNums){
+    for(int num: nums){
         cout << num << " ";
     }
 
