@@ -29,5 +29,37 @@ public:
 };
 
 // Pattern: Two-Way Hash Map (Bijection Mapping)
-// Space: O(N) — storing words and character-to-word mappings
+// Space: O(N) — storing words and character-to-word mappings(K) + vector<string> words(N)
+// Time: O(N) — where N is the length of pattern / number of words
+
+class Solution {
+public:
+    bool wordPattern(string pattern, string s) {
+        stringstream ss(s);
+        string word;
+        unordered_map<char, string> cTos;
+        unordered_map<string, char> sToc;
+
+        int i = 0;
+        int n = pattern.size();
+
+        while(ss >> word){
+            if(i == n) return false;
+
+            char c = pattern[i];
+
+            if(cTos.count(c) && cTos[c] != word) return false;
+            if(sToc.count(word) && sToc[word] != c) return false;
+
+            cTos[c] = word;
+            sToc[word] = c;
+            i++;
+
+        }
+        return i == n;
+    }
+};
+
+// Pattern: Two-Way Hash Map (Single-Pass Bijection Mapping)
+// Space: O(K) — hash maps space (optimized by omitting the full string vector)
 // Time: O(N) — where N is the length of pattern / number of words
