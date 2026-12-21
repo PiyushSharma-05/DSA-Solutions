@@ -1,25 +1,25 @@
 class Solution {
 public:
     vector<vector<string>> groupAnagrams(vector<string>& strs) {
-        unordered_map<string, vector<string>> map;
+        unordered_map<string, vector<string>> mp;
 
-        for(const string& s: strs){
+        for(string s: strs){
             int count[26] = {0};
-
             for(char c: s){
                 count[c - 'a']++;
             }
 
             string key = "";
-
-            for(int i=0; i<26; i++){
-                key += to_string(count[i]) + '#';
+            for(int i: count){
+                key += '#' + i;
             }
-            map[key].push_back(s);
+
+            mp[key].push_back(s);
         }
         vector<vector<string>> result;
-        for(auto& pair: map){
-            result.push_back(pair.second);
+
+        for(auto& pair: mp){
+            result.push_back(move(pair.second));
         }
         return result;
     }
