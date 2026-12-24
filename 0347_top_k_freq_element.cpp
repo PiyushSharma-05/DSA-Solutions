@@ -20,7 +20,32 @@ public:
     }
 };
 
-
 // Pattern: Hash Map + Max Heap
 // Time Complexity: O(N + M log M) (M = unique elements)
+// Space Complexity: O(M)
+
+
+class Solution {
+public:
+    vector<int> topKFrequent(vector<int>& nums, int k) {
+        unordered_map<int, int> freq;
+        for(int num: nums) freq[num]++;
+
+        using P = pair<int, int>;
+        priority_queue<P, vector<P>, greater<P>> minHeap;
+        for(auto& [num, count]: freq){
+            minHeap.push({count, num});
+            if(minHeap.size() > k) minHeap.pop();
+        }
+        vector<int> ans;
+        while(!minHeap.empty()){
+            ans.push_back(minHeap.top().second);
+            minHeap.pop();
+        }
+        return ans;
+    }
+};
+
+// Pattern: Hash Map + Min Heap
+// Time Complexity: O(N + M log k) (M = unique elements)
 // Space Complexity: O(M)
