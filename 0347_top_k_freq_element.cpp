@@ -49,3 +49,28 @@ public:
 // Pattern: Hash Map + Min Heap
 // Time Complexity: O(N + M log k) (M = unique elements)
 // Space Complexity: O(M)
+
+class Solution {
+public:
+    vector<int> topKFrequent(vector<int>& nums, int k) {
+        unordered_map<int, int> freq;
+        for(int num: nums) freq[num]++;
+
+        vector<vector<int>> bucket(nums.size() + 1);
+        for(auto& [num, count]: freq){
+            bucket[count].push_back(num);
+        }
+        vector<int> ans;
+        for(int i=bucket.size()-1; i>=1 && ans.size() <= k; i--){
+            for(int num: bucket[i]){
+                ans.push_back(num);
+                if(ans.size() == k) return ans;
+            }
+        }
+        return ans;
+    }
+};
+
+// Pattern: Hash Map + Bucket Sort
+// Time Complexity: O(N)
+// Space Complexity: O(N)
