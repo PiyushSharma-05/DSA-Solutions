@@ -24,3 +24,13 @@ public:
 // Pattern: Tree / BFS (Level Order Queue)
 // Time Complexity: O(N)
 // Space Complexity: O(N)
+
+
+int maxDepth(TreeNode* root) {
+    if (!root) return 0;
+    return 1 + max(maxDepth(root->left), maxDepth(root->right));
+}
+
+// Pattern: Tree / DFS (Recursion)
+// Time Complexity: O(N)
+// Space Complexity: O(H) (H = tree height; O(N) worst case skewed, O(log N) balanced)
