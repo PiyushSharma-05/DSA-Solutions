@@ -22,3 +22,24 @@ public:
         return false;
     }
 };
+
+// Pattern: Tree / BFS (Queue)
+// Time Complexity: O(N)
+// Space Complexity: O(N)
+bool hasPathSum(TreeNode* root, int targetSum) {
+    if (!root) return false;
+    queue<pair<TreeNode*, int>> q;
+    q.push({root, targetSum - root->val});
+
+    while (!q.empty()) {
+        auto [node, remaining] = q.front();
+        q.pop();
+
+        if (!node->left && !node->right && remaining == 0) {
+            return true;
+        }
+        if (node->left) q.push({node->left, remaining - node->left->val});
+        if (node->right) q.push({node->right, remaining - node->right->val});
+    }
+    return false;
+}
