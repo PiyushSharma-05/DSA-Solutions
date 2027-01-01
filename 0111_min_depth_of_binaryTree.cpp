@@ -20,3 +20,14 @@ int minDepth(TreeNode* root) {
         }
         return depth;
     }
+
+// • DFS (recursive): Time O(N), Space O(H) (\(O(\log N)\) balanced, O(N) skewed call stack).
+
+int minDepth(TreeNode* root) {
+        if(!root) return 0;
+
+        if(!root->left) return 1 + minDepth(root->right);
+        if(!root->right) return 1 + minDepth(root->left);
+
+        return 1 + min(minDepth(root->left), minDepth(root->right));
+    }
